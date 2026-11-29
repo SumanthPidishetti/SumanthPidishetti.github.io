@@ -80,7 +80,7 @@
       sources:
         'Relational database schemas accessed via Hibernate ORM and JDBC within enterprise web workflows.',
       outcomes:
-        'Boosted application performance by 30%, delivered secure authentication and CRUD workflows, and reduced post-release defects through structured testing.',
+        'Delivered scalable MVC backend modules, secure authentication and CRUD workflows, and reduced post-release defects through structured testing.',
       tech: ['Java', 'Servlets', 'Hibernate ORM', 'JDBC', 'JSP', 'SQL', 'MVC Architecture', 'Git / GitHub']
     }
   };
