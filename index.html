@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sumanth Pidishetti — Working Student (Werkstudent) in Data Analytics, Big Data & Artificial Intelligence in Leipzig, Germany. M.Sc. candidate at SRH University Leipzig with 1+ year Java backend experience and Python AI/EDA projects." />
+  <meta name="theme-color" content="#09090b" />
+  <title>Sumanth Pidishetti | Working Student (Werkstudent) — Data Analytics, Big Data &amp; AI</title>
+
+  <!-- Prevent theme flash before paint -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('sp-theme');
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var isLight = savedTheme ? savedTheme === 'light' : prefersLight;
+        if (isLight) {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS Play CDN (zero build step for static deployment) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top" class="bg-slate-50 text-slate-900 dark:bg-zinc-950 dark:text-zinc-100 font-sans antialiased selection:bg-brand-500/25 selection:text-brand-600 dark:selection:text-brand-300 transition-colors duration-200">
+  <!-- Subtle atmospheric grid background -->
+  <div class="pointer-events-none fixed inset-0 -z-10 bg-grid-pattern opacity-60 dark:opacity-35" aria-hidden="true"></div>
+
+  <!-- Skip link for keyboard accessibility -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white">
+    Skip to main content
+  </a>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-zinc-800/80 bg-slate-50/85 dark:bg-zinc-950/85 backdrop-blur-md">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8" aria-label="Primary Navigation">
+      <!-- Brand Monogram -->
+      <a href="#top" class="group inline-flex items-center gap-2.5 focus:outline-none">
+        <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono text-sm font-semibold tracking-tight text-slate-900 dark:text-zinc-100 shadow-sm transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:border-brand-500">
+          SP
+        </span>
+        <span class="hidden text-sm font-medium text-slate-700 dark:text-zinc-300 sm:inline-block">
+          Sumanth Pidishetti
+        </span>
+      </a>
+
+      <!-- Desktop Anchor Links -->
+      <div class="hidden items-center gap-7 md:flex">
+        <a href="#projects" class="nav-link text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors">Projects</a>
+        <a href="#experience" class="nav-link text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors">Experience</a>
+        <a href="#skills" class="nav-link text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors">Skills</a>
+        <a href="#education" class="nav-link text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors">Education</a>
+        <a href="#contact" class="nav-link text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors">Contact</a>
+      </div>
+
+      <!-- Right Controls: Theme Toggle, Hire Me CTA, Mobile Menu Toggle -->
+      <div class="flex items-center gap-2.5">
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle dark or light theme"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-slate-300 dark:hover:border-zinc-700 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="hidden dark:block h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="block dark:hidden h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+
+        <a
+          href="#contact"
+          class="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3.5 py-2 text-sm font-medium text-white shadow-sm hover:bg-brand-500 active:scale-[0.98] transition-all"
+        >
+          <span>Hire Me</span>
+          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </a>
+
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open navigation menu"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 md:hidden"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 py-3 md:hidden">
+      <div class="flex flex-col space-y-1">
+        <a href="#projects" class="mobile-nav-link rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-zinc-300 dark:hover:bg-zinc-900">Projects</a>
+        <a href="#experience" class="mobile-nav-link rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-zinc-300 dark:hover:bg-zinc-900">Experience</a>
+        <a href="#skills" class="mobile-nav-link rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-zinc-300 dark:hover:bg-zinc-900">Skills</a>
+        <a href="#education" class="mobile-nav-link rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-zinc-300 dark:hover:bg-zinc-900">Education</a>
+        <a href="#contact" class="mobile-nav-link rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-zinc-300 dark:hover:bg-zinc-900">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <!-- Hero & Recruiter Snapshot Card -->
+    <section class="py-14 sm:py-20 lg:py-24" aria-labelledby="hero-heading">
+      <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <!-- Left: Hero Copy & Primary Actions -->
+        <div class="lg:col-span-7">
+          <!-- Status Badge -->
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+            <span class="relative flex h-2 w-2" aria-hidden="true">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+            </span>
+            <span>Available for Werkstudent Roles in Germany (Leipzig / Remote)</span>
+          </div>
+
+          <h1 id="hero-heading" class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl sm:leading-[1.12]">
+            Sumanth Pidishetti
+          </h1>
+
+          <p class="mt-3 font-mono text-sm font-medium text-brand-600 dark:text-brand-400 sm:text-base">
+            Working Student (Werkstudent) — Data Analytics / Big Data / AI
+          </p>
+
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-zinc-300 sm:text-[17px]">
+            Master's student in Big Data and Artificial Intelligence at SRH University Leipzig with 1+ year of hands-on backend development experience in Java, Hibernate, and JDBC. Growing portfolio of statistics, data analytics, and applied AI projects in Python (RAG-based LLM applications, hypothesis testing, exploratory data analysis, API-based data integration). Combines solid software engineering fundamentals with statistical and analytical thinking.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="#projects"
+              class="inline-flex items-center gap-2 rounded-lg bg-slate-900 dark:bg-white px-5 py-2.5 text-sm font-semibold text-white dark:text-zinc-950 shadow-sm hover:bg-slate-800 dark:hover:bg-zinc-200 transition-all hover:-translate-y-0.5"
+            >
+              <span>View Projects</span>
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
+              </svg>
+            </a>
+
+            <button
+              id="copy-email-btn"
+              type="button"
+              data-email="pidishettisumanth2001@gmail.com"
+              class="inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-2.5 text-sm font-medium text-slate-800 dark:text-zinc-200 shadow-sm hover:border-brand-500 dark:hover:border-brand-400 hover:text-brand-600 dark:hover:text-brand-300 transition-all"
+            >
+              <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+              </svg>
+              <span id="copy-email-label">Copy Email</span>
+            </button>
+
+            <!-- TODO: Replace YOUR_USERNAME with your actual GitHub username -->
+            <a
+              href="https://github.com/YOUR_USERNAME"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile (opens in new tab)"
+              class="inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-zinc-300 hover:border-slate-400 dark:hover:border-zinc-600 hover:text-slate-950 dark:hover:text-white transition-all"
+            >
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <!-- TODO: Replace YOUR_USERNAME with your actual LinkedIn username -->
+            <a
+              href="https://linkedin.com/in/YOUR_USERNAME"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile (opens in new tab)"
+              class="inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-zinc-300 hover:border-slate-400 dark:hover:border-zinc-600 hover:text-slate-950 dark:hover:text-white transition-all"
+            >
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Recruiter Snapshot Card -->
+        <aside class="lg:col-span-5" aria-label="Recruiter Snapshot">
+          <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/90 p-6 shadow-sm backdrop-blur-sm">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-zinc-800 pb-4">
+              <div>
+                <p class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                  Recruiter Snapshot
+                </p>
+                <h2 class="mt-0.5 text-base font-semibold text-slate-900 dark:text-white">
+                  Candidate Quick Facts
+                </h2>
+              </div>
+              <span class="rounded-md bg-brand-500/10 px-2.5 py-1 font-mono text-xs font-medium text-brand-600 dark:text-brand-400">
+                DE / Remote
+              </span>
+            </div>
+
+            <dl class="mt-4 divide-y divide-slate-100 dark:divide-zinc-800/80 text-sm">
+              <div class="flex items-start justify-between gap-4 py-3">
+                <dt class="font-mono text-xs uppercase tracking-wide text-slate-500 dark:text-zinc-400">Location</dt>
+                <dd class="text-right font-medium text-slate-900 dark:text-zinc-100">
+                  Leipzig, Germany
+                  <span class="block text-xs font-normal text-slate-500 dark:text-zinc-400">Available in Leipzig or Remote across Germany</span>
+                </dd>
+              </div>
+              <div class="flex items-start justify-between gap-4 py-3">
+                <dt class="font-mono text-xs uppercase tracking-wide text-slate-500 dark:text-zinc-400">Degree</dt>
+                <dd class="text-right font-medium text-slate-900 dark:text-zinc-100">
+                  M.Sc. Big Data &amp; AI
+                  <span class="block text-xs font-normal text-slate-500 dark:text-zinc-400">SRH University Leipzig</span>
+                </dd>
+              </div>
+              <div class="flex items-start justify-between gap-4 py-3">
+                <dt class="font-mono text-xs uppercase tracking-wide text-slate-500 dark:text-zinc-400">Experience</dt>
+                <dd class="text-right font-medium text-slate-900 dark:text-zinc-100">
+                  1+ Year Java / SQL
+                  <span class="block text-xs font-normal text-slate-500 dark:text-zinc-400">Backend &amp; Python Analytics</span>
+                </dd>
+              </div>
+              <div class="flex items-start justify-between gap-4 py-3">
+                <dt class="font-mono text-xs uppercase tracking-wide text-slate-500 dark:text-zinc-400">Languages</dt>
+                <dd class="text-right font-medium text-slate-900 dark:text-zinc-100">
+                  English: Fluent &middot; German: A1
+                </dd>
+              </div>
+              <div class="flex items-center justify-between gap-4 py-3">
+                <dt class="font-mono text-xs uppercase tracking-wide text-slate-500 dark:text-zinc-400">Phone</dt>
+                <dd class="text-right font-mono text-sm font-medium text-brand-600 dark:text-brand-400">
+                  <a href="tel:+4915511049785" class="hover:underline">+49 15511049785</a>
+                </dd>
+              </div>
+              <div class="flex items-center justify-between gap-4 pt-3">
+                <dt class="font-mono text-xs uppercase tracking-wide text-slate-500 dark:text-zinc-400">Email</dt>
+                <dd class="truncate text-right font-mono text-xs font-medium text-slate-700 dark:text-zinc-300">
+                  <a href="mailto:pidishettisumanth2001@gmail.com" class="hover:text-brand-600 dark:hover:text-brand-400 hover:underline">
+                    pidishettisumanth2001@gmail.com
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Interactive Projects Showcase -->
+    <section id="projects" class="scroll-mt-24 border-t border-slate-200 dark:border-zinc-800/80 py-16 sm:py-20" aria-labelledby="projects-heading">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-brand-600 dark:text-brand-400">Selected Work</p>
+          <h2 id="projects-heading" class="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+            Projects &amp; Technical Systems
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm text-slate-600 dark:text-zinc-400">
+            Filter by domain or open any card to inspect its pipeline, data sources, and outcomes.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="project-filters" class="inline-flex flex-wrap gap-1.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-1.5" role="group" aria-label="Filter projects by category">
+          <button type="button" data-filter="all" aria-pressed="true" class="filter-btn active rounded-lg px-3 py-1.5 text-xs font-medium transition-colors">
+            All
+          </button>
+          <button type="button" data-filter="ai-llm" aria-pressed="false" class="filter-btn rounded-lg px-3 py-1.5 text-xs font-medium transition-colors">
+            AI &amp; LLM
+          </button>
+          <button type="button" data-filter="data-analytics" aria-pressed="false" class="filter-btn rounded-lg px-3 py-1.5 text-xs font-medium transition-colors">
+            Data Analytics
+          </button>
+          <button type="button" data-filter="backend" aria-pressed="false" class="filter-btn rounded-lg px-3 py-1.5 text-xs font-medium transition-colors">
+            Backend
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="mt-10 grid gap-6 md:grid-cols-2">
+        <!-- Project 1 -->
+        <article
+          class="project-card group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/75 p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-brand-500/60 dark:hover:border-brand-400/50 hover:shadow-md"
+          data-categories="ai-llm backend"
+        >
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs font-medium text-slate-500 dark:text-zinc-400">2026</span>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="rounded-md bg-brand-500/10 px-2 py-0.5 font-mono text-[11px] font-medium text-brand-600 dark:text-brand-300">AI &amp; LLM</span>
+                <span class="rounded-md bg-slate-100 dark:bg-zinc-800 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700 dark:text-zinc-300">Backend</span>
+              </div>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+              Document Q&amp;A Assistant (RAG)
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-zinc-300">
+              Built and deployed a Retrieval-Augmented Generation web app letting users ask natural-language questions against uploaded documents. Flask backend integrating Google Gemini API, deployed live on PythonAnywhere.
+            </p>
+          </div>
+          <div class="mt-6 border-t border-slate-100 dark:border-zinc-800 pt-4">
+            <div class="mb-4 flex flex-wrap gap-1.5">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Flask</span>
+              <span class="tech-tag">Google Gemini API</span>
+              <span class="tech-tag">RAG</span>
+              <span class="tech-tag">PythonAnywhere</span>
+            </div>
+            <button
+              type="button"
+              data-project="rag-assistant"
+              class="open-modal-btn inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors"
+            >
+              <span>Details / Architecture</span>
+              <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article
+          class="project-card group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/75 p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-brand-500/60 dark:hover:border-brand-400/50 hover:shadow-md"
+          data-categories="data-analytics"
+        >
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs font-medium text-slate-500 dark:text-zinc-400">2026</span>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="rounded-md bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-300">Data Analytics</span>
+              </div>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+              Cricket Match Outcomes vs. Weather Conditions
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-zinc-300">
+              Integrated historical ODI cricket match data (Cricsheet) with meteorological data from the Open-Meteo API into a joined multi-match dataset. Conducted EDA and statistical analysis in Python on weather impacts on team scores.
+            </p>
+          </div>
+          <div class="mt-6 border-t border-slate-100 dark:border-zinc-800 pt-4">
+            <div class="mb-4 flex flex-wrap gap-1.5">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Cricsheet</span>
+              <span class="tech-tag">Open-Meteo API</span>
+              <span class="tech-tag">EDA</span>
+              <span class="tech-tag">Statistical Analysis</span>
+            </div>
+            <button
+              type="button"
+              data-project="cricket-weather"
+              class="open-modal-btn inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors"
+            >
+              <span>Details / Architecture</span>
+              <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article
+          class="project-card group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/75 p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-brand-500/60 dark:hover:border-brand-400/50 hover:shadow-md"
+          data-categories="data-analytics"
+        >
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs font-medium text-slate-500 dark:text-zinc-400">2026</span>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="rounded-md bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-300">Data Analytics</span>
+              </div>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+              Life Expectancy Analysis: Germany vs. India
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-zinc-300">
+              SRH University Leipzig group project. Built a reusable Python statistical toolkit covering descriptive statistics, normality testing, Central Limit Theorem demonstrations, and hypothesis testing on 1990–2022 World Bank WDI data in Google Colab/Jupyter.
+            </p>
+          </div>
+          <div class="mt-6 border-t border-slate-100 dark:border-zinc-800 pt-4">
+            <div class="mb-4 flex flex-wrap gap-1.5">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Hypothesis Testing</span>
+              <span class="tech-tag">CLT</span>
+              <span class="tech-tag">World Bank WDI</span>
+              <span class="tech-tag">Colab / Jupyter</span>
+            </div>
+            <button
+              type="button"
+              data-project="life-expectancy"
+              class="open-modal-btn inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors"
+            >
+              <span>Details / Architecture</span>
+              <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article
+          class="project-card group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/75 p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-brand-500/60 dark:hover:border-brand-400/50 hover:shadow-md"
+          data-categories="backend"
+        >
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs font-medium text-slate-500 dark:text-zinc-400">2025–2026</span>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="rounded-md bg-slate-100 dark:bg-zinc-800 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700 dark:text-zinc-300">Backend</span>
+              </div>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+              Enterprise MVC Backend &amp; Auth Modules (Skyde Solutions)
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-zinc-300">
+              Scalable Java backend modules using Servlets, JDBC, and Hibernate ORM following MVC architecture, featuring secure authentication workflows, form validations, and persistent CRUD services.
+            </p>
+          </div>
+          <div class="mt-6 border-t border-slate-100 dark:border-zinc-800 pt-4">
+            <div class="mb-4 flex flex-wrap gap-1.5">
+              <span class="tech-tag">Java</span>
+              <span class="tech-tag">Hibernate ORM</span>
+              <span class="tech-tag">Servlets</span>
+              <span class="tech-tag">JDBC</span>
+              <span class="tech-tag">MVC</span>
+            </div>
+            <button
+              type="button"
+              data-project="skyde-backend"
+              class="open-modal-btn inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors"
+            >
+              <span>Details / Architecture</span>
+              <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Professional Experience Timeline -->
+    <section id="experience" class="scroll-mt-24 border-t border-slate-200 dark:border-zinc-800/80 py-16 sm:py-20" aria-labelledby="experience-heading">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-brand-600 dark:text-brand-400">Career History</p>
+        <h2 id="experience-heading" class="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+          Professional Experience
+        </h2>
+      </div>
+
+      <div class="mt-10 relative border-l border-slate-300 dark:border-zinc-800 pl-6 sm:pl-8">
+        <!-- Timeline Entry -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-brand-600 dark:border-brand-400 bg-slate-50 dark:bg-zinc-950" aria-hidden="true">
+            <span class="h-1.5 w-1.5 rounded-full bg-brand-600 dark:bg-brand-400"></span>
+          </span>
+
+          <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/75 p-6 shadow-sm">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3 class="text-lg font-semibold text-slate-900 dark:text-white">
+                  Software Engineer
+                </h3>
+                <p class="text-sm font-medium text-brand-600 dark:text-brand-400">
+                  Skyde Solutions
+                </p>
+              </div>
+              <div class="text-left sm:text-right">
+                <span class="inline-block rounded-md bg-slate-100 dark:bg-zinc-800 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-zinc-300">
+                  Jan 2025 – Feb 2026
+                </span>
+                <p class="mt-1 text-xs text-slate-500 dark:text-zinc-400">Hyderabad, India</p>
+              </div>
+            </div>
+
+            <ul class="mt-5 space-y-2.5 text-sm leading-relaxed text-slate-600 dark:text-zinc-300">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true"></span>
+                <span>Developed scalable Java backend modules using Servlets, JDBC, and Hibernate following MVC architecture, boosting application performance by <strong class="font-semibold text-slate-900 dark:text-white">30%</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true"></span>
+                <span>Built secure authentication systems, form validations, and persistent CRUD operations across core application workflows.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true"></span>
+                <span>Collaborated on versioned codebases and feature branches via Git and GitHub.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true"></span>
+                <span>Conducted unit and application-level testing to verify module reliability and reduce post-release defects.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categorized Technical Skills & Languages -->
+    <section id="skills" class="scroll-mt-24 border-t border-slate-200 dark:border-zinc-800/80 py-16 sm:py-20" aria-labelledby="skills-heading">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-brand-600 dark:text-brand-400">Capabilities</p>
+        <h2 id="skills-heading" class="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+          Technical Skills &amp; Languages
+        </h2>
+      </div>
+
+      <div class="mt-10 grid gap-6 sm:grid-cols-2">
+        <!-- Category 1: AI & Data Analytics -->
+        <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/75 p-6 shadow-sm">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500/10 text-brand-600 dark:text-brand-400">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+              </svg>
+            </span>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white">AI &amp; Data Analytics</h3>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="skill-pill">Retrieval-Augmented Generation (RAG)</span>
+            <span class="skill-pill">LLM Integration (Google Gemini)</span>
+            <span class="skill-pill">Exploratory Data Analysis (EDA)</span>
+            <span class="skill-pill">Hypothesis Testing</span>
+            <span class="skill-pill">Probability Distributions</span>
+            <span class="skill-pill">Descriptive Statistics</span>
+            <span class="skill-pill">SQL Querying</span>
+            <span class="skill-pill">Data Integration</span>
+          </div>
+        </div>
+
+        <!-- Category 2: Programming & Backend -->
+        <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/75 p-6 shadow-sm">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+              </svg>
+            </span>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white">Programming &amp; Backend</h3>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">Java</span>
+            <span class="skill-pill">SQL</span>
+            <span class="skill-pill">C</span>
+            <span class="skill-pill">Flask</span>
+            <span class="skill-pill">Hibernate ORM</span>
+            <span class="skill-pill">Servlets</span>
+            <span class="skill-pill">JSP</span>
+            <span class="skill-pill">JDBC</span>
+            <span class="skill-pill">MVC Architecture</span>
+            <span class="skill-pill">CRUD Operations</span>
+          </div>
+        </div>
+
+        <!-- Category 3: Tools & Cloud -->
+        <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/75 p-6 shadow-sm">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z" />
+              </svg>
+            </span>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white">Tools &amp; Cloud</h3>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="skill-pill">Git</span>
+            <span class="skill-pill">GitHub</span>
+            <span class="skill-pill">Jupyter / Google Colab</span>
+            <span class="skill-pill">PythonAnywhere</span>
+            <span class="skill-pill">ReportLab</span>
+            <span class="skill-pill">VS Code</span>
+            <span class="skill-pill">Eclipse</span>
+            <span class="skill-pill">HTML</span>
+            <span class="skill-pill">CSS</span>
+          </div>
+        </div>
+
+        <!-- Category 4: Languages -->
+        <div class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/75 p-6 shadow-sm">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802" />
+              </svg>
+            </span>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white">Languages</h3>
+          </div>
+          <div class="mt-4 space-y-3 text-sm">
+            <div class="flex items-center justify-between rounded-xl border border-slate-100 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-950/60 px-4 py-3">
+              <div>
+                <p class="font-medium text-slate-900 dark:text-white">English</p>
+                <p class="text-xs text-slate-500 dark:text-zinc-400">Speaking, writing, reading, listening</p>
+              </div>
+              <span class="rounded-md bg-emerald-500/10 px-2.5 py-1 font-mono text-xs font-medium text-emerald-700 dark:text-emerald-300">
+                Fluent
+              </span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-slate-100 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-950/60 px-4 py-3">
+              <div>
+                <p class="font-medium text-slate-900 dark:text-white">German</p>
+                <p class="text-xs text-slate-500 dark:text-zinc-400">Foundational proficiency</p>
+              </div>
+              <span class="rounded-md bg-slate-200/80 dark:bg-zinc-800 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-zinc-300">
+                A1
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section id="education" class="scroll-mt-24 border-t border-slate-200 dark:border-zinc-800/80 py-16 sm:py-20" aria-labelledby="education-heading">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-brand-600 dark:text-brand-400">Academic Background</p>
+        <h2 id="education-heading" class="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+          Education &amp; Certifications
+        </h2>
+      </div>
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-3">
+        <!-- M.Sc. Card -->
+        <article class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/75 p-6 shadow-sm lg:col-span-2">
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <span class="inline-block rounded-md bg-brand-500/10 px-2.5 py-0.5 font-mono text-xs font-medium text-brand-600 dark:text-brand-400">
+                Master of Science
+              </span>
+              <h3 class="mt-2.5 text-lg font-semibold text-slate-900 dark:text-white">
+                M.Sc. Big Data and Artificial Intelligence
+              </h3>
+              <p class="text-sm font-medium text-slate-600 dark:text-zinc-300">
+                SRH University Leipzig, Germany
+              </p>
+            </div>
+            <span class="shrink-0 rounded-md bg-slate-100 dark:bg-zinc-800 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-zinc-300">
+              Apr 2026 – Mar 2028 (expected)
+            </span>
+          </div>
+
+          <div class="mt-5 border-t border-slate-100 dark:border-zinc-800 pt-4">
+            <p class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-zinc-400">Relevant Coursework</p>
+            <div class="mt-2.5 flex flex-wrap gap-2">
+              <span class="tech-tag">Machine Learning Foundations</span>
+              <span class="tech-tag">Exploratory Data Analysis</span>
+              <span class="tech-tag">Statistics &amp; Measurement Scales</span>
+              <span class="tech-tag">Linear Algebra</span>
+              <span class="tech-tag">Feature Engineering</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- B.Tech & Certification Column -->
+        <div class="flex flex-col gap-6">
+          <article class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/75 p-6 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-md bg-slate-100 dark:bg-zinc-800 px-2.5 py-0.5 font-mono text-xs font-medium text-slate-700 dark:text-zinc-300">
+                Bachelor of Technology
+              </span>
+              <span class="font-mono text-xs text-slate-500 dark:text-zinc-400">2019 – 2023</span>
+            </div>
+            <h3 class="mt-3 text-base font-semibold text-slate-900 dark:text-white">
+              B.Tech
+            </h3>
+            <p class="mt-1 text-sm text-slate-600 dark:text-zinc-300">
+              Malla Reddy Institute of Engineering and Technology, JNTUH, Hyderabad, India
+            </p>
+            <p class="mt-3 font-mono text-xs font-medium text-brand-600 dark:text-brand-400">
+              CGPA: 6.76
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/75 p-6 shadow-sm">
+            <span class="rounded-md bg-emerald-500/10 px-2.5 py-0.5 font-mono text-xs font-medium text-emerald-700 dark:text-emerald-300">
+              Certification
+            </span>
+            <h3 class="mt-3 text-base font-semibold text-slate-900 dark:text-white">
+              Java Full Stack Development Certification
+            </h3>
+            <p class="mt-1 text-sm text-slate-600 dark:text-zinc-300">
+              TCS-ION Career Edge
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Banner -->
+    <section id="contact" class="scroll-mt-24 border-t border-slate-200 dark:border-zinc-800/80 py-16 sm:py-20" aria-labelledby="contact-heading">
+      <div class="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-8 shadow-sm sm:p-12">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-widest text-brand-600 dark:text-brand-400">Get in Touch</p>
+          <h2 id="contact-heading" class="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+            Looking for a Working Student (Werkstudent) in Data Analytics, Big Data, or AI?
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-zinc-300 sm:text-base">
+            Based in Leipzig, Germany and available on-site in Leipzig or remote across Germany. Reach out directly by email or phone to discuss Working Student opportunities.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href="mailto:pidishettisumanth2001@gmail.com"
+              class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-500 transition-all hover:-translate-y-0.5"
+            >
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+              </svg>
+              <span>pidishettisumanth2001@gmail.com</span>
+            </a>
+
+            <a
+              href="tel:+4915511049785"
+              class="inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 px-5 py-2.5 font-mono text-sm font-medium text-slate-800 dark:text-zinc-200 hover:border-brand-500 dark:hover:border-brand-400 transition-colors"
+            >
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+              </svg>
+              <span>+49 15511049785</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="border-t border-slate-200 dark:border-zinc-800/80 py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-500 dark:text-zinc-400 sm:flex-row sm:px-6 lg:px-8">
+      <p>
+        &copy; <span id="current-year">2026</span> Sumanth Pidishetti &middot; Leipzig, Germany
+      </p>
+      <div class="flex items-center gap-5">
+        <!-- TODO: Replace YOUR_USERNAME with your actual GitHub username -->
+        <a href="https://github.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-zinc-200 transition-colors">GitHub</a>
+        <!-- TODO: Replace YOUR_USERNAME with your actual LinkedIn username -->
+        <a href="https://linkedin.com/in/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-zinc-200 transition-colors">LinkedIn</a>
+        <a href="mailto:pidishettisumanth2001@gmail.com" class="hover:text-slate-900 dark:hover:text-zinc-200 transition-colors">Email</a>
+        <a href="#top" class="font-mono hover:text-slate-900 dark:hover:text-zinc-200 transition-colors">Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Architecture Modal -->
+  <div
+    id="project-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div id="modal-panel" class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-2xl sm:p-8">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-200 dark:border-zinc-800 pb-4">
+        <div>
+          <div id="modal-badges" class="mb-2 flex flex-wrap items-center gap-2"></div>
+          <h3 id="modal-title" class="text-xl font-bold text-slate-900 dark:text-white"></h3>
+        </div>
+        <button
+          id="modal-close-btn"
+          type="button"
+          aria-label="Close project details"
+          class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 dark:border-zinc-700 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white transition-colors"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-5 space-y-6 text-sm leading-relaxed text-slate-600 dark:text-zinc-300">
+        <p id="modal-summary" class="text-slate-700 dark:text-zinc-200"></p>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-zinc-400">Technical Pipeline</h4>
+          <ol id="modal-pipeline" class="mt-2.5 space-y-2"></ol>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/60 p-4">
+            <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-zinc-400">Data Sources &amp; Stack</h4>
+            <p id="modal-sources" class="mt-2 text-xs leading-relaxed text-slate-700 dark:text-zinc-300"></p>
+          </div>
+          <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/60 p-4">
+            <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-zinc-400">Key Outcomes</h4>
+            <p id="modal-outcomes" class="mt-2 text-xs leading-relaxed text-slate-700 dark:text-zinc-300"></p>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-zinc-400">Technologies</h4>
+          <div id="modal-tech" class="mt-2.5 flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification for Copy Email -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-3 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-900 dark:bg-zinc-800 px-4 py-2.5 text-xs font-medium text-white opacity-0 shadow-lg transition-all duration-200"
+  >
+    Email copied to clipboard
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
