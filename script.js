@@ -11,77 +11,85 @@
   'use strict';
 
   const PROJECT_DETAILS = {
-    'rag-assistant': {
+    'retail-bi-medallion': {
+      year: '2026',
+      categories: ['Data Engineering', 'Data Analytics'],
+      title: 'Retail BI Medallion ELT Pipeline',
+      repoUrl: 'https://github.com/SumanthPidishetti/retail-bi-medallion-portfolio',
+      demoUrl: '',
+      summary:
+        'End-to-end ELT and Business Intelligence pipeline built on the UCI Online Retail II dataset (1,067,371 raw rows), transforming messy retail spreadsheets into an audited Gold Star Schema stored in AWS S3 and visualized in Power BI.',
+      pipeline: [
+        'Raw ingestion & Bronze layer: Automated HTTPS download of online_retail_II.xlsx paired with country_region_lookup.csv; loaded all 1,067,371 raw rows untouched into DuckDB (bronze_sales) with source_sheet lineage.',
+        'Quarantine & Silver layers: Isolated 22,956 cancelled (C%) and invalid rows with explicit quarantine_reason labels, cast data types, computed line_total, and removed 33,883 exact duplicates via ROW_NUMBER().',
+        'Gold Star Schema & AWS S3: Modeled 1,010,532 clean transactions into fact_sales (partitioned by year and month) joined to dim_date (604 days), dim_product (6,663 SKUs), and dim_region (43 countries), syncing ZSTD-compressed Parquet layers to AWS S3 via boto3.',
+        'Power BI reporting: Connected online_retail_dashboard.pbix via 1-to-many relationships and DAX measures tracking 20.48M Net Revenue, 42K Total Orders, 11M Units Sold, and 488.24 AOV.'
+      ],
+      sources:
+        'UCI Machine Learning Repository Online Retail II workbook (1,067,371 rows) + 43-country region mapping CSV processed via DuckDB & modular SQL (sql/01–05).',
+      outcomes:
+        'Achieved 100% row reconciliation across Medallion layers (1,067,371 Bronze = 22,956 Quarantine + 33,883 Duplicates + 1,010,532 Gold Fact) and delivered an executive Power BI dashboard.',
+      tech: ['Python', 'DuckDB', 'SQL', 'AWS S3 (boto3)', 'ZSTD Parquet', 'Star Schema', 'Power BI', 'DAX']
+    },
+    'doc-qa-assistant': {
       year: '2026',
       categories: ['AI & LLM', 'Backend'],
-      title: 'Document Q&A Assistant (RAG)',
+      title: 'Hybrid RAG Document Q&A Assistant',
+      repoUrl: 'https://github.com/SumanthPidishetti/doc-qa-assistant',
+      demoUrl: '',
       summary:
-        'Retrieval-Augmented Generation web application that lets users upload documents and query them using natural-language questions, backed by a Flask service and Google Gemini API.',
+        'Retrieval-Augmented Generation web application that lets users upload multi-format documents and ask natural-language questions, receiving grounded, source-cited answers with expandable retrieved snippets.',
       pipeline: [
-        'Document ingestion: Users upload source documents through the web interface.',
-        'Text chunking & retrieval: Uploaded content is processed into searchable segments to retrieve relevant context for each user query.',
-        'Prompt augmentation & LLM synthesis: Retrieved context is paired with the user question and sent to the Google Gemini API.',
-        'Web delivery: Flask backend serves grounded responses to the browser, hosted live on PythonAnywhere.'
+        'Multi-format ingestion: Parses .pdf (with page tracking via pypdf), .docx (python-docx), .txt, .md, and .csv files into indexed text chunks.',
+        'Hybrid retrieval: Combines Google Gemini semantic embeddings (gemini-embedding-001) and NumPy vector similarity with BM25 keyword search (rank_bm25) for accurate context ranking.',
+        'Document filtering & persistence: Supports drag-and-drop multi-file upload, per-document Q&A filtering, deletion, thread-safe atomic store writes, and browser-persisted chat history.',
+        'Production web delivery: Served via Flask + Gunicorn with a /health endpoint, light/dark Markdown UI, Procfile, render.yaml, and unit/integration test suites.'
       ],
       sources:
-        'User-uploaded documents processed at runtime via Flask; response generation powered by the Google Gemini API.',
+        'User-uploaded .pdf, .docx, .txt, .md, and .csv documents stored atomically; embeddings and grounded synthesis powered by the Google Gemini API (google-genai).',
       outcomes:
-        'Delivered an end-to-end, publicly hosted RAG assistant enabling natural-language Q&A over custom documents without requiring manual search.',
-      tech: ['Python', 'Flask', 'Google Gemini API', 'RAG', 'HTML/CSS', 'PythonAnywhere']
+        'Delivered a production-ready hybrid RAG assistant with source-cited snippets, automated unit/API tests, and Render deployment configuration.',
+      tech: ['Python', 'Flask', 'Gunicorn', 'Google Gemini API', 'BM25 (rank_bm25)', 'NumPy', 'pypdf', 'python-docx', 'Render']
     },
-    'cricket-weather': {
+    'data-toolkit': {
       year: '2026',
       categories: ['Data Analytics'],
-      title: 'Cricket Match Outcomes vs. Weather Conditions',
+      title: 'Interactive Data Analysis Toolkit',
+      repoUrl: 'https://github.com/SumanthPidishetti/DataToolkit',
+      demoUrl: 'https://data-analysis-toolkit.vercel.app/',
       summary:
-        'Analytical pipeline combining historical One Day International (ODI) cricket match records with historical meteorological observations to investigate how weather correlates with team scoring and match results.',
+        'Interactive browser-based data analytics and statistics workspace built with React, TypeScript, and Vite for uploading CSV/XLSX datasets and running exploratory, inferential, and simulation workflows.',
       pipeline: [
-        'Match data extraction: Parsed historical ODI match metadata, dates, venues, and team scores from Cricsheet.',
-        'Weather API enrichment: Queried the Open-Meteo API by match venue coordinates and dates to fetch corresponding weather variables.',
-        'Dataset integration: Joined match records with meteorological records into a unified multi-match analysis dataset.',
-        'EDA & statistics: Performed exploratory data analysis and statistical comparisons in Python to evaluate weather impact on team scores.'
+        'Client-side ingestion & profiling: Parses CSV and Excel files in-browser via PapaParse and SheetJS (xlsx) into a Zustand dataset store with automated numeric/categorical column profiling.',
+        'Statistical engine (StatsEngine): Executes descriptive statistics, normality checks, hypothesis tests, one-way & two-way ANOVA, correlation, and regression using simple-statistics.',
+        'Visual analytics (AnalyticsCenter): Provides interactive bar, line, scatter, box, and pie charts via Recharts alongside clustering (K-Means, DBSCAN, hierarchical), PCA, and PDF/CDF views.',
+        'Math simulator (MathSimulators): Demonstrates the Central Limit Theorem interactively by sampling exponential distributions across configurable sample sizes.'
       ],
       sources:
-        'Cricsheet historical ODI cricket match dataset joined with historical weather data from the Open-Meteo API.',
+        'User-uploaded CSV and XLSX datasets processed entirely client-side with zero backend dependencies, deployed on Vercel.',
       outcomes:
-        'Produced a clean, multi-source analytical dataset and Python EDA workflow quantifying scoring patterns across varying weather conditions.',
-      tech: ['Python', 'Cricsheet Data', 'Open-Meteo API', 'Data Integration', 'EDA', 'Statistics']
+        'Shipped a live, interactive analytics toolkit (data-analysis-toolkit.vercel.app) unifying dataset profiling, inferential statistics, ML visualizations, and CLT simulations.',
+      tech: ['TypeScript', 'React', 'Vite', 'Tailwind CSS', 'Recharts', 'simple-statistics', 'PapaParse', 'SheetJS (xlsx)', 'Zustand', 'Vercel']
     },
-    'life-expectancy': {
-      year: '2026',
-      categories: ['Data Analytics'],
-      title: 'Life Expectancy Analysis: Germany vs. India',
-      summary:
-        'SRH University Leipzig group project comparing long-term life expectancy trends between Germany and India using a reusable statistical analysis toolkit built in Python.',
-      pipeline: [
-        'Data preparation: Loaded and cleaned 1990–2022 World Bank World Development Indicators (WDI) data for Germany and India.',
-        'Reusable statistical toolkit: Structured modular Python functions for descriptive statistics and distributional checks.',
-        'Normality & CLT verification: Implemented normality testing and Central Limit Theorem demonstrations across sample distributions.',
-        'Hypothesis testing: Executed formal statistical hypothesis tests in Google Colab / Jupyter to compare cross-country life expectancy trajectories.'
-      ],
-      sources:
-        'World Bank World Development Indicators (WDI) covering 1990–2022 for Germany and India.',
-      outcomes:
-        'Delivered a reusable Python statistical toolkit and reproducible Colab/Jupyter notebook demonstrating CLT behavior, normality diagnostics, and comparative hypothesis testing.',
-      tech: ['Python', 'Descriptive Statistics', 'Normality Testing', 'Central Limit Theorem', 'Hypothesis Testing', 'World Bank WDI', 'Google Colab / Jupyter']
-    },
-    'skyde-backend': {
+    'hrms-hibernate': {
       year: '2025–2026',
       categories: ['Backend'],
-      title: 'Enterprise MVC Backend & Auth Modules (Skyde Solutions)',
+      title: 'HRMS — Hibernate Employee Management System',
+      repoUrl: 'https://github.com/SumanthPidishetti/HRMSusingHIBERNATE',
+      demoUrl: 'https://sumanthpidishetti.github.io/HRMSusingHIBERNATE/',
       summary:
-        'Production Java backend modules engineered at Skyde Solutions using Servlets, JDBC, and Hibernate ORM under a structured Model-View-Controller architecture.',
+        'Full-stack Human Resource Management System built with Java Hibernate ORM and MySQL, upgraded with hardened authentication, a zero-dependency JDK HttpServer REST API, and a modern React + Tailwind CSS frontend.',
       pipeline: [
-        'Controller & routing layer: Handled HTTP requests and session workflows through Java Servlets following MVC separation of concerns.',
-        'Validation & authentication: Enforced server-side form validations and secure authentication checks before processing business operations.',
-        'Persistence layer: Implemented relational CRUD operations using Hibernate ORM and JDBC for reliable database transactions.',
-        'Quality assurance: Performed unit and application-level testing alongside Git/GitHub version control.'
+        'Hibernate & security hardening: Engineered a singleton SessionFactory (HibernateUtil), salted PBKDF2WithHmacSHA256 password hashing (PasswordUtil), environment-variable DB config, and clean MySQL schema (schema.sql).',
+        'Zero-dependency REST API (HrmsServer): Exposed /api/health, /api/auth/login, /api/auth/register, /api/employees, and /api/stats using JDK HttpServer and JsonUtil with CORS and static serving.',
+        'React HR & self-service UI: Built HR Analytics Dashboard (KPIs & department headcount chart), Employee Directory (search, filters, CSV export, masked Aadhaar/PAN reveal, CRUD modals), and Employee Self-Service Portal.',
+        'Dual-mode deployment: Automatically connects to the live Java HrmsServer API when running locally on port 8081, or runs seamlessly in localStorage Demo Mode on GitHub Pages.'
       ],
       sources:
-        'Relational database schemas accessed via Hibernate ORM and JDBC within enterprise web workflows.',
+        'MySQL relational database (EmployeeInfo) via Hibernate ORM in live mode, with automatic localStorage Demo Mode fallback for static hosting.',
       outcomes:
-        'Delivered scalable MVC backend modules, secure authentication and CRUD workflows, and reduced post-release defects through structured testing.',
-      tech: ['Java', 'Servlets', 'Hibernate ORM', 'JDBC', 'JSP', 'SQL', 'MVC Architecture', 'Git / GitHub']
+        'Modernized legacy Java Hibernate workflows into a secure full-stack system with REST endpoints, automated GitHub Pages deployment, and an interactive live demo.',
+      tech: ['Java', 'Hibernate ORM', 'MySQL', 'PBKDF2 Auth', 'JDK HttpServer', 'REST API', 'React', 'Vite', 'Tailwind CSS']
     }
   };
 
@@ -193,6 +201,7 @@
   const modalSources = document.getElementById('modal-sources');
   const modalOutcomes = document.getElementById('modal-outcomes');
   const modalTech = document.getElementById('modal-tech');
+  const modalLinks = document.getElementById('modal-links');
   let lastFocusedTrigger = null;
 
   function openProjectModal(projectId, triggerEl) {
@@ -240,6 +249,30 @@
       tag.textContent = techName;
       modalTech.appendChild(tag);
     });
+
+    if (modalLinks) {
+      modalLinks.innerHTML = '';
+      if (data.demoUrl) {
+        const demoLink = document.createElement('a');
+        demoLink.href = data.demoUrl;
+        demoLink.target = '_blank';
+        demoLink.rel = 'noopener noreferrer';
+        demoLink.className =
+          'inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-brand-500 transition-colors';
+        demoLink.textContent = 'Open Live Demo';
+        modalLinks.appendChild(demoLink);
+      }
+      if (data.repoUrl) {
+        const repoLink = document.createElement('a');
+        repoLink.href = data.repoUrl;
+        repoLink.target = '_blank';
+        repoLink.rel = 'noopener noreferrer';
+        repoLink.className =
+          'inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-zinc-200 hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-300 transition-colors';
+        repoLink.textContent = 'View Source on GitHub';
+        modalLinks.appendChild(repoLink);
+      }
+    }
 
     modal.classList.add('is-open');
     document.body.style.overflow = 'hidden';
