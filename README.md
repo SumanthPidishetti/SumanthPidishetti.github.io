@@ -5,6 +5,8 @@ A static, recruiter-focused personal portfolio built for **Working Student (*Wer
 ## Project Structure
 
 - `index.html` — Semantic HTML5 structure, Tailwind CSS Play CDN configuration, and portfolio sections.
+- `cv.html` — Printable, ATS-friendly A4 web CV template synced with the portfolio.
+- `Sumanth_Pidishetti_CV.pdf` — Direct downloadable 1-page A4 PDF CV generated from `cv.html`.
 - `styles.css` — Custom CSS variables, grid background, filter tab styles, pill components, and modal/toast states.
 - `script.js` — Dark/light theme toggle (`localStorage` + system preference fallback), mobile menu drawer, one-click email copy with toast, project category filters, and accessible architecture modals.
 - `README.md` — Local preview and static deployment instructions.

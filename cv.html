@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sumanth Pidishetti — CV | Working Student (Data Analytics / Big Data / AI)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-light: #64748b;
+      --accent: #4338ca;
+      --border: #e2e8f0;
+      --bg-soft: #f8fafc;
+    }
+
+    @page {
+      size: A4;
+      margin: 8.5mm 11mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: #eef2f6;
+      color: var(--ink);
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 8.85pt;
+      line-height: 1.36;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Screen-only toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 20px;
+      border-bottom: 1px solid #1e293b;
+      font-size: 13px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn-primary {
+      background: #4f46e5;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #4338ca;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: #1e293b;
+      color: #e2e8f0;
+      border-color: #334155;
+    }
+
+    .btn-secondary:hover {
+      background: #334155;
+      text-decoration: none;
+    }
+
+    /* A4 Page Sheet */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 20px auto 32px;
+      background: #ffffff;
+      padding: 9mm 11mm;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.12);
+      border-radius: 4px;
+    }
+
+    /* Header */
+    .cv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 7px;
+      margin-bottom: 8px;
+    }
+
+    .cv-identity {
+      min-width: 0;
+    }
+
+    .cv-name {
+      margin: 0;
+      font-size: 19pt;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .cv-role {
+      margin: 2.5px 0 0;
+      font-size: 9.2pt;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .cv-availability {
+      margin: 2px 0 0;
+      font-size: 7.9pt;
+      color: var(--ink-muted);
+    }
+
+    .cv-contact {
+      text-align: right;
+      font-size: 7.8pt;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .cv-contact a {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .cv-contact .mono {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 7.45pt;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 7.5px;
+    }
+
+    .section-title {
+      margin: 0 0 4px;
+      font-size: 8.6pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+    }
+
+    .summary-text {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 8.55pt;
+    }
+
+    /* Projects */
+    .item {
+      margin-bottom: 6px;
+    }
+
+    .item:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .item-title {
+      margin: 0;
+      font-size: 9pt;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .item-links {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 7.35pt;
+      color: var(--ink-light);
+      white-space: nowrap;
+    }
+
+    .item-meta {
+      font-size: 7.8pt;
+      color: var(--ink-light);
+      margin-top: 1px;
+    }
+
+    .item-stack {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 7.25pt;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    ul.bullets {
+      margin: 2.5px 0 0;
+      padding-left: 14px;
+    }
+
+    ul.bullets li {
+      margin-bottom: 1.5px;
+      color: var(--ink-muted);
+      font-size: 8.35pt;
+    }
+
+    ul.bullets li strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Two-column Education + Skills */
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 3.5px;
+    }
+
+    .edu-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-degree {
+      font-weight: 700;
+      font-size: 8.6pt;
+      color: var(--ink);
+    }
+
+    .edu-school {
+      font-size: 8.2pt;
+      color: var(--ink-muted);
+    }
+
+    .edu-date {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 7.5pt;
+      color: var(--ink-light);
+      white-space: nowrap;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5px;
+      font-size: 8.3pt;
+    }
+
+    .skill-row {
+      display: flex;
+      gap: 6px;
+      align-items: baseline;
+    }
+
+    .skill-label {
+      min-width: 142px;
+      font-weight: 700;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .skill-values {
+      color: var(--ink-muted);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+
+      a {
+        color: var(--ink);
+      }
+    }
+
+    @media screen and (max-width: 820px) {
+      .toolbar {
+        flex-wrap: wrap;
+        padding: 10px 14px;
+      }
+
+      .page {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 18px 16px;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .cv-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .cv-name {
+        white-space: normal;
+      }
+
+      .cv-contact {
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      .item-header,
+      .edu-row,
+      .skill-row {
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .item-links,
+      .edu-date {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Screen-only action bar -->
+  <div class="toolbar no-print">
+    <div>
+      <strong>Sumanth Pidishetti</strong> &mdash; Printable &amp; ATS-Friendly CV
+    </div>
+    <div class="toolbar-actions">
+      <a href="index.html" class="btn btn-secondary">&larr; Back to Portfolio</a>
+      <button type="button" onclick="window.print()" class="btn btn-secondary">Print / Save as PDF</button>
+      <a href="Sumanth_Pidishetti_CV.pdf" download="Sumanth_Pidishetti_CV.pdf" class="btn btn-primary">Download PDF</a>
+    </div>
+  </div>
+
+  <main class="page">
+    <!-- Header -->
+    <header class="cv-header">
+      <div class="cv-identity">
+        <h1 class="cv-name">Sumanth Pidishetti</h1>
+        <p class="cv-role">Working Student (Werkstudent) &mdash; Data Analytics / Big Data / AI</p>
+        <p class="cv-availability">Leipzig, Germany &middot; Available on-site in Leipzig or Remote across Germany</p>
+      </div>
+      <div class="cv-contact">
+        <div class="mono"><a href="tel:+4915511049785">+49 15511049785</a> &middot; <a href="mailto:pidishettisumanth2001@gmail.com">pidishettisumanth2001@gmail.com</a></div>
+        <div class="mono">
+          <a href="https://sumanthpidishetti.github.io/" target="_blank" rel="noopener noreferrer">sumanthpidishetti.github.io</a> &middot;
+          <a href="https://github.com/SumanthPidishetti" target="_blank" rel="noopener noreferrer">github.com/SumanthPidishetti</a>
+        </div>
+        <div class="mono">
+          <a href="https://www.linkedin.com/in/pidishetti-sumanth-788a0a358/" target="_blank" rel="noopener noreferrer">linkedin.com/in/pidishetti-sumanth-788a0a358</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Profile Summary -->
+    <section class="section">
+      <h2 class="section-title">Profile</h2>
+      <p class="summary-text">
+        Master's student in Big Data and Artificial Intelligence at SRH University Leipzig building end-to-end projects in data engineering (DuckDB, SQL, AWS S3, Power BI), applied AI (Hybrid RAG with Google Gemini and BM25), statistical analytics, and Java/React full-stack systems. Combines solid software engineering fundamentals with statistical and analytical thinking.
+      </p>
+    </section>
+
+    <!-- Technical Projects -->
+    <section class="section">
+      <h2 class="section-title">Technical Projects</h2>
+
+      <article class="item">
+        <div class="item-header">
+          <h3 class="item-title">Retail BI Medallion ELT Pipeline</h3>
+          <div class="item-links">
+            <a href="https://github.com/SumanthPidishetti/retail-bi-medallion-portfolio" target="_blank" rel="noopener noreferrer">github.com/SumanthPidishetti/retail-bi-medallion-portfolio</a> &middot; 2026
+          </div>
+        </div>
+        <div class="item-stack">Python &middot; DuckDB &middot; SQL &middot; AWS S3 (boto3) &middot; ZSTD Parquet &middot; Star Schema &middot; Power BI (DAX)</div>
+        <ul class="bullets">
+          <li>Built an automated Python &amp; DuckDB ELT pipeline processing <strong>1,067,371</strong> UCI Online Retail II rows through Bronze, Quarantine (<strong>22,956</strong> invalid/cancelled isolated), Silver (<strong>33,883</strong> duplicates removed via <code>ROW_NUMBER()</code>), and Gold Star Schema (<strong>1,010,532</strong> verified fact rows).</li>
+          <li>Synced ZSTD-compressed Parquet layers to AWS S3 and connected a Power BI dashboard (<code>fact_sales</code>, <code>dim_date</code>, <code>dim_product</code>, <code>dim_region</code>) with DAX KPIs tracking <strong>20.48M</strong> Net Revenue, <strong>42K</strong> Orders, <strong>11M</strong> Units Sold, and <strong>488.24</strong> AOV.</li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-header">
+          <h3 class="item-title">Hybrid RAG Document Q&amp;A Assistant</h3>
+          <div class="item-links">
+            <a href="https://github.com/SumanthPidishetti/doc-qa-assistant" target="_blank" rel="noopener noreferrer">github.com/SumanthPidishetti/doc-qa-assistant</a> &middot; 2026
+          </div>
+        </div>
+        <div class="item-stack">Python &middot; Flask &middot; Gunicorn &middot; Google Gemini API &middot; BM25 (rank_bm25) &middot; NumPy &middot; pypdf &middot; Render</div>
+        <ul class="bullets">
+          <li>Developed a Retrieval-Augmented Generation web app supporting <code>.pdf</code> (page-tracked), <code>.docx</code>, <code>.txt</code>, <code>.md</code>, and <code>.csv</code> uploads with per-document filtering, grounded source citations, and expandable retrieved snippets.</li>
+          <li>Implemented hybrid retrieval combining Gemini semantic embeddings (<code>gemini-embedding-001</code>) and NumPy cosine similarity with BM25 keyword search, backed by thread-safe atomic writes, <code>/health</code> checks, and unit/API test suites.</li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-header">
+          <h3 class="item-title">Interactive Data Analysis Toolkit</h3>
+          <div class="item-links">
+            <a href="https://data-analysis-toolkit.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo</a> &middot;
+            <a href="https://github.com/SumanthPidishetti/DataToolkit" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; 2026
+          </div>
+        </div>
+        <div class="item-stack">TypeScript &middot; React &middot; Vite &middot; Recharts &middot; simple-statistics &middot; PapaParse &middot; SheetJS &middot; Zustand</div>
+        <ul class="bullets">
+          <li>Built a zero-backend browser analytics workspace supporting CSV/XLSX ingestion, automated numeric/categorical profiling, descriptive &amp; inferential statistics (normality, hypothesis tests, one/two-way ANOVA, correlation, regression), and Recharts clustering/PCA views.</li>
+          <li>Added an interactive Central Limit Theorem simulator demonstrating sampling-distribution convergence across configurable sample sizes, deployed on Vercel.</li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-header">
+          <h3 class="item-title">HRMS &mdash; Hibernate Employee Management System</h3>
+          <div class="item-links">
+            <a href="https://sumanthpidishetti.github.io/HRMSusingHIBERNATE/" target="_blank" rel="noopener noreferrer">Live Demo</a> &middot;
+            <a href="https://github.com/SumanthPidishetti/HRMSusingHIBERNATE" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; 2025&ndash;2026
+          </div>
+        </div>
+        <div class="item-stack">Java &middot; Hibernate ORM &middot; MySQL &middot; PBKDF2 Auth &middot; JDK HttpServer REST API &middot; React &middot; Tailwind CSS</div>
+        <ul class="bullets">
+          <li>Engineered a singleton <code>SessionFactory</code>, salted <code>PBKDF2WithHmacSHA256</code> password hashing, environment-configured MySQL persistence (<code>schema.sql</code>), and a zero-dependency REST API (<code>/api/auth/*</code>, <code>/api/employees</code>, <code>/api/stats</code>).</li>
+          <li>Built a React + Tailwind CSS HR Analytics Dashboard, Employee Directory (search, filters, CSV export, CRUD modals), and Self-Service Portal with automatic Live API vs. Demo Mode fallback.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section class="section">
+      <h2 class="section-title">Education &amp; Certifications</h2>
+
+      <div class="edu-row">
+        <div>
+          <span class="edu-degree">M.Sc. Big Data and Artificial Intelligence</span> &mdash;
+          <span class="edu-school">SRH University Leipzig, Germany</span>
+          <div class="item-meta">Coursework: Machine Learning Foundations, Exploratory Data Analysis, Statistics &amp; Measurement Scales, Linear Algebra, Feature Engineering</div>
+        </div>
+        <span class="edu-date">Apr 2026 &ndash; Mar 2028 (exp.)</span>
+      </div>
+
+      <div class="edu-row">
+        <div>
+          <span class="edu-degree">B.Tech</span> &mdash;
+          <span class="edu-school">Malla Reddy Institute of Engineering and Technology, JNTUH, Hyderabad, India (CGPA: 6.76)</span>
+        </div>
+        <span class="edu-date">2019 &ndash; 2023</span>
+      </div>
+
+      <div class="edu-row">
+        <div>
+          <span class="edu-degree">Java Full Stack Development Certification</span> &mdash;
+          <span class="edu-school">TCS-ION Career Edge</span>
+        </div>
+        <span class="edu-date">Certification</span>
+      </div>
+    </section>
+
+    <!-- Technical Skills & Languages -->
+    <section class="section" style="margin-bottom: 0;">
+      <h2 class="section-title">Technical Skills &amp; Languages</h2>
+      <div class="skills-grid">
+        <div class="skill-row">
+          <span class="skill-label">Data &amp; AI Analytics:</span>
+          <span class="skill-values">DuckDB, Medallion ELT, Star Schema Modeling, Power BI (DAX), RAG, Google Gemini API, BM25, Vector Search, EDA, Hypothesis Testing, Probability Distributions, Descriptive Statistics, SQL Querying, Data Integration</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Programming &amp; Backend:</span>
+          <span class="skill-values">Python, Java, SQL, TypeScript, C, Flask, React, Hibernate ORM, MySQL, REST APIs, Servlets, JSP, JDBC, MVC Architecture, CRUD</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Tools &amp; Cloud:</span>
+          <span class="skill-values">AWS S3, Parquet, Git, GitHub, Jupyter / Google Colab, Render, Vercel, PythonAnywhere, ReportLab, VS Code, Eclipse, HTML, CSS</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Languages:</span>
+          <span class="skill-values">English (Fluent &mdash; speaking, writing, reading, listening), German (A2 &mdash; Elementary proficiency)</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
